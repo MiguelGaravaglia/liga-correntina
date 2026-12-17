@@ -10,21 +10,25 @@
 
 ## Historia y criterios
 
-| ID | Código | Test | ¿El test lo prueba? |
-|---|---|---|---|
-| HU-1 | Cumplida | `tests/test_e2e.py:18` | Sí: posición, orden y 9 columnas de los 8 equipos. No verifica el encabezado. |
-| CA-1 | Cumplido | `tests/test_posiciones.py:12` | Sí: ganado, empatado y perdido, con las 9 columnas. |
-| CA-2 | Cumplido | `tests/test_posiciones.py:23` | **En parte**, ver hallazgo 1. |
-| CA-3 | Cumplido | `tests/test_posiciones.py:34` | Sí. |
-| CA-4 | Cumplido | `tests/test_posiciones.py:45` | Sí. |
+
+| ID   | Código   | Test                          | ¿El test lo prueba?                                                           |
+| ---- | -------- | ----------------------------- | ----------------------------------------------------------------------------- |
+| HU-1 | Cumplida | `tests/test_e2e.py:18`        | Sí: posición, orden y 9 columnas de los 8 equipos. No verifica el encabezado. |
+| CA-1 | Cumplido | `tests/test_posiciones.py:12` | Sí: ganado, empatado y perdido, con las 9 columnas.                           |
+| CA-2 | Cumplido | `tests/test_posiciones.py:23` | **En parte**, ver hallazgo 1.                                                 |
+| CA-3 | Cumplido | `tests/test_posiciones.py:34` | Sí.                                                                           |
+| CA-4 | Cumplido | `tests/test_posiciones.py:45` | Sí.                                                                           |
+
 
 ## Hallazgos
 
-| # | Gravedad | Dónde | Motivo |
-|---|---|---|---|
-| 1 | Media | `tests/test_posiciones.py:26-31` | El test no prueba que DG va antes que GF. Con GF antes que DG, el orden sale igual (gama, beta, alfa, delta), así que pasaría con ese error. El E2E sí lo detecta: sportivo (DG 2, GF 3) va antes que camba-cua (DG 1, GF 4). Se arregla con un equipo de menor DG y mayor GF. |
-| 2 | Baja | `tests/test_e2e.py:21` | Solo mira las últimas 8 líneas. Ningún test cubre el encabezado (`liga.py:6` y `liga.py:49`). Que los goles por fecha siguen saliendo lo cubre el E2E previo (línea 14), pero nadie prueba que la tabla va debajo. |
-| 3 | Baja | `sql/posiciones.sql:12-17` | `datos.md:40` pide tratar los `NULL` explícitamente. `COALESCE` lo hace, pero PJ, PG, PE y PP dependen de que `COUNT` y las comparaciones ignoren `NULL`. El resultado es correcto. `goles_por_fecha.sql:3` usa `IS NOT NULL`. |
+
+| #   | Gravedad | Dónde                            | Motivo                                                                                                                                                                                                                                                                         |
+| --- | -------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Media    | `tests/test_posiciones.py:26-31` | El test no prueba que DG va antes que GF. Con GF antes que DG, el orden sale igual (gama, beta, alfa, delta), así que pasaría con ese error. El E2E sí lo detecta: sportivo (DG 2, GF 3) va antes que camba-cua (DG 1, GF 4). Se arregla con un equipo de menor DG y mayor GF. |
+| 2   | Baja     | `tests/test_e2e.py:21`           | Solo mira las últimas 8 líneas. Ningún test cubre el encabezado (`liga.py:6` y `liga.py:49`). Que los goles por fecha siguen saliendo lo cubre el E2E previo (línea 14), pero nadie prueba que la tabla va debajo.                                                             |
+| 3   | Baja     | `sql/posiciones.sql:12-17`       | `datos.md:40` pide tratar los `NULL` explícitamente. `COALESCE` lo hace, pero PJ, PG, PE y PP dependen de que `COUNT` y las comparaciones ignoren `NULL`. El resultado es correcto. `goles_por_fecha.sql:3` usa `IS NOT NULL`.                                                 |
+
 
 ## Dudas de interpretación (no cuentan como incumplimiento)
 
@@ -61,3 +65,8 @@ Corregir el hallazgo 1. El resto es opcional. Como implica cambiar un test ya en
   - Hallazgo 2 (encabezado y ubicación de la tabla sin test): es presentación, y se vio bien en la prueba humana.
   - Hallazgo 3 (`NULL` en el SQL): el resultado es correcto y lo cubren CA-3 y CA-4; cambiarlo implicaba tocar el código.
   - Partido con un solo gol cargado: no pasa en el CSV actual y la spec no lo define; habría que decidirlo antes de programarlo.
+
+## Comentarios para la clase
+
+- No usé RTK a propósito: quería ver cuál era el gasto real de tokens de esta tarea sin nada que lo redujera.
+
