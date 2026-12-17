@@ -10,3 +10,13 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `python liga.py`
+
+## Tabla de posiciones
+
+`python liga.py` muestra los goles por fecha y, debajo, la tabla de posiciones.
+
+- Puntos: 3 por ganar, 1 por empatar, 0 por perder.
+- Orden: puntos, diferencia de gol, goles a favor y nombre.
+- Los partidos sin jugar no cuentan; un equipo que no jugó aparece en 0.
+- Código: `sql/posiciones.sql` y `posiciones` en `liga.py`. Spec: `specs/tabla-posiciones/spec.md`.
+- Tests: `python -m pytest -m "not e2e"` y `python -m pytest -m e2e`.
